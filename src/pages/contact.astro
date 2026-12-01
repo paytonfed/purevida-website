@@ -454,5 +454,19 @@ import Layout from '../layouts/Layout.astro';
         document.getElementById(`form-${formId}`)?.classList.remove('hidden');
       });
     });
+
+    // Deep link to a form (Payton 12/1, customer referral email): /contact?form=refer or /contact#refer
+    // also accepts referral / support / intro / meeting / trial
+    (function() {
+      const alias = { referral: 'refer', refer: 'refer', friend: 'refer', support: 'support', intro: 'intro', meeting: 'intro', trial: 'trial' };
+      const want = (new URLSearchParams(window.location.search).get('form') || window.location.hash.replace('#', '')).toLowerCase();
+      const formId = alias[want];
+      if (!formId || formId === 'trial') return;
+      const tab = document.querySelector(`.form-tab[data-form="${formId}"]`);
+      if (!tab) return;
+      tab.click();
+      const panel = document.getElementById(`form-${formId}`);
+      if (panel) setTimeout(() => window.scrollTo({ top: panel.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' }), 150);
+    })();
   </script>
 </Layout>
