@@ -466,7 +466,7 @@ import Layout from '../layouts/Layout.astro';
       if (!tab) return;
       tab.click();
       const panel = document.getElementById(`form-${formId}`);
-      if (panel) setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+      if (panel) setTimeout(() => window.scrollTo({ top: panel.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' }), 150);
     })();
   </script>
 </Layout>
